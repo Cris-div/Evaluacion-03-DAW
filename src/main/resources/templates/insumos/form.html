@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body})">
+
+<body>
+<div th:fragment="content">
+
+  <div class="card shadow p-4">
+
+    <h3 th:text="${insumo.idInsumo == null ? 'Nuevo Insumo' : 'Editar Insumo'}"
+        class="mb-4"></h3>
+
+    <form th:action="@{/insumos/guardar}" th:object="${insumo}" method="post">
+
+      <input type="hidden" th:field="*{idInsumo}">
+
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input class="form-control" th:field="*{nombre}" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Unidad de Medida</label>
+        <input class="form-control" th:field="*{unidadMedida}" required>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Stock</label>
+          <input type="number" class="form-control" th:field="*{stock}" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Stock Mínimo</label>
+          <input type="number" class="form-control" th:field="*{stockMinimo}" required>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <button class="btn btn-success">Guardar</button>
+        <a href="/insumos" class="btn btn-secondary">Cancelar</a>
+      </div>
+
+    </form>
+  </div>
+
+</div>
+</body>
+</html>

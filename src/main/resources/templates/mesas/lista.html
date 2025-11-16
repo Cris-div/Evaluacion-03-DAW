@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout (~{::body})">
+
+<body>
+
+<div th:fragment="content">
+
+  <h2>Mesas</h2>
+
+  <a href="/mesas/nuevo" class="btn btn-primary mb-3">Nueva Mesa</a>
+
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>ID</th><th>Número</th><th>Capacidad</th><th>Estado</th><th>Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="m : ${mesas}">
+      <td th:text="${m.idMesa}"></td>
+      <td th:text="${m.numero}"></td>
+      <td th:text="${m.capacidad}"></td>
+      <td th:text="${m.estado}"></td>
+
+      <td>
+        <a th:href="@{/mesas/editar/{id}(id=${m.idMesa})}" class="btn btn-warning btn-sm">Editar</a>
+        <a th:href="@{/mesas/eliminar/{id}(id=${m.idMesa})}" class="btn btn-danger btn-sm">Eliminar</a>
+      </td>
+    </tr>
+    </tbody>
+
+  </table>
+
+</div>
+
+</body>
+</html>

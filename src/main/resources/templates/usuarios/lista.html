@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout (~{::body})">
+
+<body>
+<div th:fragment="content">
+
+  <h2>Usuarios</h2>
+
+  <a href="/usuarios/nuevo" class="btn btn-primary mb-3">Nuevo Usuario</a>
+
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>ID</th><th>Username</th><th>Rol</th><th>Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="u : ${usuarios}">
+      <td th:text="${u.idUsuario}"></td>
+      <td th:text="${u.username}"></td>
+      <td th:text="${u.rol}"></td>
+
+      <td>
+        <a th:href="@{/usuarios/editar/{id}(id=${u.idUsuario})}"
+           class="btn btn-warning btn-sm">Editar</a>
+      </td>
+    </tr>
+    </tbody>
+
+  </table>
+
+</div>
+</body>
+</html>

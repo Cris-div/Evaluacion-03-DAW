@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:thymeleaf="http://www.thymeleaf.org"
+      th:replace="layout :: layout (~{::body})">
+
+<body>
+<div th:fragment="content">
+
+  <h2>Pedidos</h2>
+
+  <a href="/pedidos/nuevo" class="btn btn-primary mb-3">Nuevo Pedido</a>
+
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>ID</th><th>Cliente</th><th>Mesa</th><th>Estado</th><th>Fecha</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="p : ${pedidos}">
+      <td th:text="${p.idPedido}"></td>
+      <td th:text="${p.cliente != null ? p.cliente.nombres : 'Sin cliente'}"></td>
+      <td th:text="${p.mesa.numero}"></td>
+      <td th:text="${p.estado}"></td>
+      <td th:text="${p.fechaHora}"></td>
+    </tr>
+    </tbody>
+
+  </table>
+
+</div>
+</body>
+</html>

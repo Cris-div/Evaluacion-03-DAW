@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout (~{::body})">
+
+<body>
+<div th:fragment="content">
+
+  <h2 th:text="${plato.idPlato == null ? 'Nuevo Plato' : 'Editar Plato'}"></h2>
+
+  <form th:action="@{/platos/guardar}" th:object="${plato}" method="post">
+
+    <input type="hidden" th:field="*{idPlato}">
+
+    <div class="mb-3">
+      <label>Nombre</label>
+      <input type="text" class="form-control" th:field="*{nombre}">
+    </div>
+
+    <div class="mb-3">
+      <label>Tipo</label>
+      <select class="form-control" th:field="*{tipo}">
+        <option value="entrada">Entrada</option>
+        <option value="fondo">Fondo</option>
+        <option value="postre">Postre</option>
+        <option value="bebida">Bebida</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Precio</label>
+      <input type="number" step="0.01" class="form-control"
+             th:field="*{precio}">
+    </div>
+
+    <div class="mb-3">
+      <label>Descripción</label>
+      <textarea class="form-control" th:field="*{descripcion}"></textarea>
+    </div>
+
+    <button class="btn btn-success">Guardar</button>
+    <a href="/platos" class="btn btn-secondary">Cancelar</a>
+
+  </form>
+
+</div>
+</body>
+</html>

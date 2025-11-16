@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout (~{::body})">
+
+<body>
+
+<div th:fragment="content">
+
+  <h2>Clientes</h2>
+
+  <a href="/clientes/nuevo" class="btn btn-primary mb-3">Nuevo Cliente</a>
+
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>ID</th><th>DNI</th><th>Nombre</th><th>Teléfono</th><th>Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="c : ${clientes}">
+      <td th:text="${c.idCliente}"></td>
+      <td th:text="${c.dni}"></td>
+      <td th:text="${c.nombres + ' ' + c.apellidos}"></td>
+      <td th:text="${c.telefono}"></td>
+
+      <td>
+        <a th:href="@{/clientes/editar/{id}(id=${c.idCliente})}" class="btn btn-warning btn-sm">Editar</a>
+        <a th:href="@{/clientes/eliminar/{id}(id=${c.idCliente})}"
+           class="btn btn-danger btn-sm">Eliminar</a>
+      </td>
+    </tr>
+    </tbody>
+
+  </table>
+
+</div>
+
+</body>
+</html>

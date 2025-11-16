@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout (~{::body})">
+
+<body>
+<div th:fragment="content">
+
+    <h2>Nuevo Pedido</h2>
+
+    <form th:action="@{/pedidos/guardar}" th:object="${pedido}" method="post">
+
+        <div class="mb-3">
+            <label>Mesa</label>
+            <select th:field="*{mesa.idMesa}" class="form-control">
+                <option th:each="m : ${mesas}"
+                        th:value="${m.idMesa}"
+                        th:text="${m.numero}"></option>
+            </select>
+        </div>
+
+        <h4>Detalles</h4>
+
+        <div th:each="det, i : ${pedido.detalles}">
+            <div class="row mb-3">
+
+                <div class="col">
+                    <label>Plato</label>
+                    <select class="form-control"
+                            th:field="*{detalles[i.index].plato.idPlato}">
+                        <option th:each="p : ${platos}"
+                                th:value="${p.idPlato}"
+                                th:text="${p.nombre}"></option>
+                    </select>
+                </div>
+
+                <div class="col">
+                    <label>Cantidad</label>
+                    <input type="number"
+                           th:field="*{detalles[i.index].cantidad}"
+                           class="form-control">
+                </div>
+
+            </div>
+        </div>
+
+        <button class="btn btn-success">Guardar</button>
+        <a href="/pedidos" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+
+</div>
+</body>
+</html>
